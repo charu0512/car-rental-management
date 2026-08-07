@@ -1,22 +1,30 @@
 import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import CarCards from "../components/CarCards";
 import Footer from "../components/Footer";
-
+import cars from "../data/cars.js";
 function Home() {
   return (
     <>
-
       <Navbar />
+      <Hero />
 
-      <main className="max-w-7xl mx-auto px-6 py-20">
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <h2 className="text-3xl font-bold text-gray-900 mb-8">
+          Available Cars
+        </h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-        <h1 className="text-5xl font-bold">
-          Home Page
-        </h1>
+          {cars.map((car) => (
+            <CarCard
+              key={car.id}
+              car={car}
+            />
+          ))}
 
-      </main>
-
+        </div>
+      </section>
       <Footer />
-
     </>
   );
 }
