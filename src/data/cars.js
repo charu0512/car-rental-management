@@ -2,43 +2,32 @@ const cars = [
   {
     id: 1,
     name: "BMW M4 Competition",
-    category: "Sports",
+    image: "/cars/bmw.png",
+    price: 220,
     fuel: "Petrol",
     seats: 4,
-    price: 220,
+    transmission: "Automatic",
+    category: "Sports",
+    year: 2024,
     available: true,
-    image: "/cars/bmw-m4.png",
+    description:
+      "Luxury sports coupe with premium interior, powerful engine, and advanced safety features."
   },
+
   {
     id: 2,
     name: "Mercedes C-Class",
-    category: "Sedan",
-    fuel: "Petrol",
-    seats: 5,
+    image: "/cars/mercedes.png",
     price: 180,
-    available: true,
-    image: "/cars/mercedes-c.png",
-  },
-  {
-    id: 3,
-    name: "Toyota Fortuner",
-    category: "SUV",
-    fuel: "Diesel",
-    seats: 7,
-    price: 160,
-    available: false,
-    image: "/cars/fortuner.png",
-  },
-  {
-    id: 4,
-    name: "Hyundai Creta",
-    category: "SUV",
     fuel: "Petrol",
     seats: 5,
-    price: 120,
+    transmission: "Automatic",
+    category: "Sedan",
+    year: 2024,
     available: true,
-    image: "/cars/creta.png",
-  },
+    description:
+      "Elegant premium sedan with comfort and performance."
+  }
 ];
 
 export default cars;

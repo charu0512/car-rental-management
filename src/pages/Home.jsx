@@ -1,8 +1,8 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import CarCards from "../components/CarCards";
+import CarCard from "../components/CarCard";
 import Footer from "../components/Footer";
-import cars from "../data/cars.js";
+import cars from "../data/cars";
 function Home() {
   return (
     <>

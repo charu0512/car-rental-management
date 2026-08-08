@@ -23,9 +23,7 @@ function Navbar() {
 
           <Link to="/booking">Booking</Link>
 
-          <Link to="/booking-history">
-            History
-          </Link>
+          <Link to="/booking-history"> History </Link>
 
         </div>
 
