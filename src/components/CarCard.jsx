@@ -2,30 +2,40 @@ import { Link } from "react-router-dom";
 
 function CarCard({ car }) {
   return (
-    <div className="border rounded-lg p-4">
+    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-md dark:shadow-gray-950 transition-colors duration-300">
 
       <img
         src={car.image}
         alt={car.name}
-        className="w-full h-52 object-cover rounded"
+        className="w-full h-48 object-cover"
       />
 
-      <h2 className="text-xl font-bold mt-3">
-        {car.name}
-      </h2>
+      <div className="p-4">
 
-      <p>₹{car.price} / day</p>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+          {car.name}
+        </h2>
 
-      <p>{car.fuel}</p>
+        <p className="text-red-600 font-semibold mt-1">
+          ₹{car.price} / day
+        </p>
 
-      <p>{car.seats} Seats</p>
+        <p className="text-gray-600 dark:text-gray-400 mt-2">
+          {car.fuel}
+        </p>
 
-      <Link
-        to={`/car/${car.id}`}
-        className="inline-block mt-4 bg-red-600 text-white px-4 py-2 rounded"
-      >
-        View Details
-      </Link>
+        <p className="text-gray-600 dark:text-gray-400">
+          {car.seats} Seats
+        </p>
+
+        <Link
+          to={`/cars/${car.id}`}
+          className="inline-block mt-4 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition"
+        >
+          View Details
+        </Link>
+
+      </div>
 
     </div>
   );

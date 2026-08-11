@@ -2,10 +2,13 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import BookingForm from "../components/BookingForm";
 
-function Booking() {
+function Booking( { darkMode, setDarkMode } ) {
   return (
     <>
-      <Navbar />
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
 
       <section className="max-w-4xl mx-auto px-6 py-16">
         <div className="text-center mb-10">

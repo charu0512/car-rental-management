@@ -1,124 +1,248 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-function BookingHistory() {
+function BookingHistory({ darkMode, setDarkMode }) {
+  const navigate = useNavigate();
+
   const [bookings, setBookings] = useState([]);
 
   useEffect(() => {
-    const savedBookings =
-      JSON.parse(localStorage.getItem("bookings")) || [];
-    setBookings(savedBookings);
+    loadBookings();
   }, []);
 
-  const deleteBooking = (index) => {
-    const updatedBookings = bookings.filter((_, i) => i !== index);
+  const loadBookings = () => {
+    const currentUser =
+      JSON.parse(localStorage.getItem("currentUser")) || null;
 
-    setBookings(updatedBookings);
+    if (!currentUser) {
+      alert("Please login to view your booking history.");
+      navigate("/login");
+      return;
+    }
+
+    const allBookings =
+      JSON.parse(localStorage.getItem("bookings")) || [];
+
+    const userBookings = allBookings.filter(
+      (booking) =>
+        String(booking.userId) === String(currentUser.id)
+    );
+
+    setBookings(userBookings);
+  };
+
+  const handleCancel = (bookingId) => {
+    const confirmCancel = window.confirm(
+      "Are you sure you want to cancel this booking?"
+    );
+
+    if (!confirmCancel) {
+      return;
+    }
+
+    const allBookings =
+      JSON.parse(localStorage.getItem("bookings")) || [];
+
+    const updatedBookings = allBookings.map((booking) => {
+      if (String(booking.id) === String(bookingId)) {
+        return {
+          ...booking,
+          status: "Cancelled",
+        };
+      }
+
+      return booking;
+    });
 
     localStorage.setItem(
       "bookings",
       JSON.stringify(updatedBookings)
     );
-  };
 
-  const clearBookings = () => {
-    if (window.confirm("Are you sure you want to delete all bookings?")) {
-      localStorage.removeItem("bookings");
-      setBookings([]);
-    }
+    // Refresh current user's bookings
+    const currentUser =
+      JSON.parse(localStorage.getItem("currentUser"));
+
+    const userBookings = updatedBookings.filter(
+      (booking) =>
+        String(booking.userId) === String(currentUser.id)
+    );
+
+    setBookings(userBookings);
   };
 
   return (
-    <>
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
 
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
 
-        <div className="flex justify-between items-center mb-10">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-          <h1 className="text-4xl font-bold">
+        {/* Heading */}
+        <div className="text-center mb-10">
+
+          <h1 className="text-3xl sm:text-4xl font-bold">
             Booking History
           </h1>
 
-          {bookings.length > 0 && (
-            <button
-              onClick={clearBookings}
-              className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg transition"
-            >
-              Clear All
-            </button>
-          )}
+          <p className="mt-2 text-gray-500 dark:text-gray-400">
+            View and manage your car bookings
+          </p>
 
         </div>
 
+        {/* No bookings */}
         {bookings.length === 0 ? (
 
-          <div className="bg-gray-100 rounded-xl p-16 text-center">
+          <div className="text-center py-20">
 
-            <h2 className="text-2xl font-semibold mb-3">
-              No Bookings Found
+            <div className="text-5xl mb-5">
+              🚗
+            </div>
+
+            <h2 className="text-2xl font-semibold">
+              No Bookings Yet
             </h2>
 
-            <p className="text-gray-600">
-              Book a car to see your booking history.
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
+              Your booking history will appear here after you book a car.
             </p>
+
+            <button
+              onClick={() => navigate("/cars")}
+              className="mt-6 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition"
+            >
+              Browse Cars
+            </button>
 
           </div>
 
         ) : (
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="space-y-6">
 
             {bookings.map((booking, index) => (
 
               <div
-                key={index}
-                className="bg-white shadow-lg rounded-xl p-6 hover:shadow-xl transition"
+                key={booking.id || index}
+                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm p-5 sm:p-6"
               >
 
-                <div className="flex justify-between items-center mb-4">
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
 
-                  <h2 className="text-xl font-bold text-red-600">
-                    {booking.car}
-                  </h2>
+                  <div>
 
-                  <span className="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">
-                    Confirmed
+                    <h2 className="text-xl font-bold">
+                      {booking.car}
+                    </h2>
+
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      Booking #{index + 1}
+                    </p>
+
+                  </div>
+
+                  {/* Status */}
+                  <span
+                    className={`inline-block w-fit px-3 py-1 rounded-full text-sm font-medium ${
+                      booking.status === "Cancelled"
+                        ? "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400"
+                        : "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400"
+                    }`}
+                  >
+                    {booking.status || "Confirmed"}
                   </span>
 
                 </div>
 
-                <div className="space-y-2 text-gray-700">
+                {/* Details */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
-                  <p>
-                    <strong>Name:</strong> {booking.name}
-                  </p>
+                  <div>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      Customer Name
+                    </p>
 
-                  <p>
-                    <strong>Email:</strong> {booking.email}
-                  </p>
+                    <p className="font-medium">
+                      {booking.name}
+                    </p>
+                  </div>
 
-                  <p>
-                    <strong>Phone:</strong> {booking.phone}
-                  </p>
+                  <div>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      Email
+                    </p>
 
-                  <p>
-                    <strong>Pickup:</strong> {booking.pickup}
-                  </p>
+                    <p className="font-medium break-all">
+                      {booking.email}
+                    </p>
+                  </div>
 
-                  <p>
-                    <strong>Return:</strong> {booking.returnDate}
-                  </p>
+                  <div>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      Phone
+                    </p>
+
+                    <p className="font-medium">
+                      {booking.phone}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      Pickup Date
+                    </p>
+
+                    <p className="font-medium">
+                      {booking.pickup}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      Return Date
+                    </p>
+
+                    <p className="font-medium">
+                      {booking.returnDate}
+                    </p>
+                  </div>
 
                 </div>
 
-                <button
-                  onClick={() => deleteBooking(index)}
-                  className="mt-6 w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition"
-                >
-                  Delete Booking
-                </button>
+                {/* Cancel */}
+                {booking.status !== "Cancelled" && (
+                  <div className="mt-6 pt-5 border-t border-gray-200 dark:border-gray-700">
+
+                    <button
+                      onClick={() =>
+                        handleCancel(booking.id)
+                      }
+                      className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg transition"
+                    >
+                      Cancel Booking
+                    </button>
+
+                  </div>
+                )}
+
+                {/* Cancelled message */}
+                {booking.status === "Cancelled" && (
+                  <div className="mt-5 pt-5 border-t border-gray-200 dark:border-gray-700">
+
+                    <p className="text-sm text-red-600 dark:text-red-400 font-medium">
+                      This booking has been cancelled.
+                    </p>
+
+                  </div>
+                )}
 
               </div>
 
@@ -128,10 +252,11 @@ function BookingHistory() {
 
         )}
 
-      </section>
+      </main>
 
       <Footer />
-    </>
+
+    </div>
   );
 }
 

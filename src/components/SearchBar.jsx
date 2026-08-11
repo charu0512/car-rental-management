@@ -3,10 +3,10 @@ function SearchBar({ search, setSearch }) {
     <div className="w-full">
       <input
         type="text"
-        placeholder="Search by car name or model..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="w-full px-5 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+        placeholder="Search for a car..."
+        className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 rounded-lg px-4 py-3 outline-none focus:border-red-500"
       />
     </div>
   );

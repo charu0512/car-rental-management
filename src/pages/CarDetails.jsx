@@ -3,7 +3,7 @@ import cars from "../data/cars";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-function CarDetails() {
+function CarDetails( { darkMode, setDarkMode }) {
 
   const { id } = useParams();
 
@@ -21,7 +21,10 @@ function CarDetails() {
 
   return (
     <>
-      <Navbar />
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
 
       <section className="max-w-7xl mx-auto px-6 py-16">
 

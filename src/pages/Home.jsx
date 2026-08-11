@@ -3,10 +3,13 @@ import Hero from "../components/Hero";
 import CarCard from "../components/CarCard";
 import Footer from "../components/Footer";
 import cars from "../data/cars";
-function Home() {
+function Home ({ darkMode, setDarkMode }) {
   return (
     <>
-      <Navbar />
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
       <Hero />
 
       <section className="max-w-7xl mx-auto px-6 py-16">
